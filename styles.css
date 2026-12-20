@@ -1,9 +1,10 @@
 /* Hallmark · shape: Storefront Ledger · genre: editorial · theme: Atelier (deal 1/3, seed nail-salon-brooklyn-sheepshead-871b·19d721d8·2026-12-20·r0) · job: book · draw: manual
- * hero: split, head left, the polish-strip fan right · nav: wordmark, four links, language switch · footer: a ruled colophon · imagery: none (labeled photo slots) · signature: a fan of nail polish blotter strips on a rivet
+ * hero: split, head left, the try-a-color painter right · nav: wordmark, four links, language switch · footer: a ruled colophon · imagery: none (labeled photo slots) · signature: v2, a drawn hand whose five nails paint in the color picked from the polish-strip fan (glossy, matte, french tip)
  * axes: light/roman-serif/cool · posture: restrained · contrast: pass · fold: pass · v2.0.0 */
 /* Hallmark · pre-emit critique: P3 H3 E3 S3 R3 V3 · weakest: S, few real facts, so the polish-strip fan carries the first screen and every gap is a labeled placeholder */
 /* Font note: Sentient is on Fontshare, not Google Fonts; the brief allows only Google Fonts, so Newsreader 300 stands in */
 /* Hallmark · waive 68 · gallery of five labeled photo slots · the brief requires placeholder tiles for the salon to fill with its own photos */
+/* Hallmark · waive 24b · carousel-track inline padding calc(50% - half a tile) · lets the first and last gallery tiles center in the carousel */
 /* Hallmark · waive 26b · no disabled state exists on any control · every control on this page is always active */
 @import url("./tokens.css");
 @import url("./base.css");
@@ -17,6 +18,15 @@
   --polish-6: oklch(82% 0.03 70);
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='1.15' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.3 0 0 0 0 0.25 0 0 0 0 0.2 0 0 0 0.5 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   --bar-h: 64px;
+  --skin: oklch(90% 0.032 62);
+  --skin-shade: oklch(84% 0.04 58);
+  --nail-bare: oklch(91% 0.03 30);
+  --shine: oklch(99% 0.004 85 / 0.6);
+  --veil: oklch(94.5% 0.010 76 / 0.22);
+  --mask-on: oklch(100% 0.005 85);
+  --paint-none: oklch(100% 0.005 85 / 0);
+  --strip-shadow-near: oklch(30% 0.03 55 / 0.18);
+  --strip-shadow-far: oklch(30% 0.03 55 / 0.14);
 }
 
 body { color: var(--color-ink-2); line-height: 1.6; padding-bottom: var(--bar-h); background-image: var(--grain); background-size: 180px; }
@@ -72,21 +82,68 @@ main > section + section { border-top: var(--rule-hair) solid var(--color-rule);
 .badge.is-closed { border-color: var(--color-muted); color: var(--color-muted); }
 @media (min-width: 60rem) { .hero { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); min-height: 560px; } }
 
-/* Signature: polish blotter strips fanned from a rivet */
-.fan { margin: 0; display: grid; justify-items: center; gap: var(--space-md); }
-.fan figcaption { font-size: var(--text-xs); color: var(--color-muted); }
-.fan-strips { position: relative; width: min(100%, 380px); height: 340px; }
-.strip { position: absolute; left: calc(50% - 22px); bottom: 24px; width: 44px; height: 290px; transform-origin: 50% calc(100% - 18px); clip-path: polygon(50% 0, 100% 9%, 100% 100%, 0 100%, 0 9%); background: linear-gradient(to bottom, var(--stain) 0 34%, color-mix(in oklab, var(--stain) 40%, var(--color-card)) 46%, var(--color-card) 58%); box-shadow: var(--shadow-card); animation: unfurl var(--dur-long) var(--ease-out) both; animation-duration: 900ms; }
-.strip::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 120px; opacity: 0.35; mix-blend-mode: multiply; }
+/* Signature: try a color. A drawn hand; the polish-strip fan is the swatch set */
+.painter { margin: 0; display: grid; justify-items: center; gap: var(--space-sm); }
+.try-title { font-family: var(--font-display); font-size: var(--text-title); color: var(--color-ink); }
+.painter figcaption { font-size: var(--text-xs); color: var(--color-muted); text-align: center; }
+.hand { width: min(100%, 300px); height: auto; aspect-ratio: 300 / 340; max-height: 300px; mask-image: linear-gradient(to bottom, var(--mask-on) 82%, var(--paint-none)); --paint: var(--polish-1); --paint-prev: var(--paint-none); }
+.hand .skin { fill: var(--skin); stroke: var(--color-ink-2); stroke-width: 1.4; }
+.hand .skin-fill { stroke: none; }
+.hand .outline { fill: none; stroke: var(--color-ink-2); stroke-width: 1.4; stroke-linecap: round; }
+.hand .crease { fill: none; stroke: var(--skin-shade); stroke-width: 1.4; stroke-linecap: round; }
+.hand .nail-bare { fill: var(--nail-bare); }
+.hand .paint-under { fill: var(--paint-prev); }
+.hand .paint-over { fill: var(--paint); }
+.hand .nail-edge { fill: none; stroke: var(--color-ink-2); stroke-width: 0.9; stroke-opacity: 0.55; }
+.hand .shine { fill: var(--shine); transition: opacity var(--dur-short) var(--ease-out); }
+.hand .veil { fill: var(--veil); opacity: 0; transition: opacity var(--dur-short) var(--ease-out); }
+.hand.is-matte .shine { opacity: 0; }
+.hand.is-matte .veil { opacity: 1; }
+.hand .brush { fill: none; stroke: var(--mask-on); stroke-dasharray: 1 2; stroke-dashoffset: 0; }
+.hand.is-painting .brush { animation: brush 640ms var(--ease-out) both; animation-delay: calc(var(--i) * 80ms); }
+@keyframes brush { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+
+.painter-controls { display: flex; flex-wrap: wrap; align-items: end; justify-content: center; gap: var(--space-md) var(--space-lg); }
+.painter-side { display: grid; gap: var(--space-sm); justify-items: center; padding-bottom: var(--space-xs); }
+.fan-strips { position: relative; width: 240px; height: 176px; }
+.strip { position: absolute; left: calc(50% - 17px); bottom: 10px; width: 34px; height: 150px; padding: 0; border: 0; background: transparent; cursor: pointer; transform-origin: 50% calc(100% - 14px); rotate: var(--r); filter: drop-shadow(0 1px 1px var(--strip-shadow-near)) drop-shadow(2px 6px 6px var(--strip-shadow-far)); transition: transform var(--dur-short) var(--ease-out); animation: unfurl 900ms var(--ease-out) both; }
+.strip-face { position: absolute; inset: 0; clip-path: polygon(50% 0, 100% 9%, 100% 100%, 0 100%, 0 9%); background: linear-gradient(to bottom, var(--stain) 0 38%, color-mix(in oklab, var(--stain) 40%, var(--color-card)) 50%, var(--color-card) 62%); }
+.strip-face::after { content: ""; position: absolute; inset: 0; background-image: var(--grain); background-size: 120px; opacity: 0.35; mix-blend-mode: multiply; }
+.strip:hover { transform: translateY(-6px); }
+.strip[aria-pressed="true"] { transform: translateY(-14px); }
+.strip:active { transform: translateY(-10px); }
+.strip:focus-visible { outline-offset: 3px; }
 .s1 { --stain: var(--polish-6); --r: -36deg; }
 .s2 { --stain: var(--polish-2); --r: -22deg; }
 .s3 { --stain: var(--polish-4); --r: -8deg; }
 .s4 { --stain: var(--polish-1); --r: 7deg; }
 .s5 { --stain: var(--polish-3); --r: 21deg; }
 .s6 { --stain: var(--polish-5); --r: 35deg; }
-.strip { transform: rotate(var(--r)); }
-.rivet { position: absolute; left: calc(50% - 9px); bottom: 33px; width: 18px; height: 18px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--color-card), var(--color-muted)); box-shadow: 0 1px 2px var(--color-ink-2); }
-@keyframes unfurl { from { transform: rotate(0deg); } to { transform: rotate(var(--r)); } }
+.rivet { position: absolute; left: calc(50% - 8px); bottom: 17px; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--color-card), var(--color-muted)); box-shadow: 0 1px 2px var(--color-ink-2); pointer-events: none; }
+@keyframes unfurl { from { rotate: 0deg; } to { rotate: var(--r); } }
+.finish { display: flex; flex-wrap: wrap; border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); }
+.finish-btn { border: 0; background: transparent; color: var(--color-ink); font-size: var(--text-sm); padding: var(--space-2xs) var(--space-sm); min-height: 40px; cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.finish-btn + .finish-btn { border-left: var(--rule-hair) solid var(--color-rule); }
+.finish-btn[aria-pressed="true"] { background: var(--color-ink); color: var(--color-paper); }
+.finish-btn:hover:not([aria-pressed="true"]) { background: var(--color-paper-2); }
+.finish-btn:active { transform: translateY(1px); }
+.try-name { font-size: var(--text-sm); color: var(--color-ink-2); min-height: 1.6em; }
+
+/* Number odometer: digits roll into place once, when visible */
+.odo { display: inline-flex; font-variant-numeric: tabular-nums; }
+.odo-col { display: inline-block; height: 1lh; overflow: clip; }
+.odo-strip { display: block; transform: translateY(0); transition: transform 1400ms var(--ease-out); transition-delay: calc(var(--k) * 120ms); }
+.odo-strip > span { display: block; height: 1lh; }
+.score-num .odo { line-height: 1.05; }
+
+/* Checkmark draw on the placeholder booking button */
+.btn-book .check { width: 22px; height: 22px; display: none; }
+.btn-book .check circle, .btn-book .check path { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1 2; stroke-dashoffset: 1; }
+.btn-book.is-done .check { display: block; }
+.btn-book.is-done .check-ring { animation: draw 520ms var(--ease-out) forwards; }
+.btn-book.is-done .check-tick { animation: draw 360ms var(--ease-out) 420ms forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+.book-status { font-size: var(--text-sm); color: var(--color-ink); min-height: 1.6em; }
 
 /* Card stock */
 .stock { position: relative; border-radius: 2px; background: linear-gradient(160deg, var(--card-lit), var(--color-card) 55%, var(--card-shade)); box-shadow: var(--shadow-card), inset 1px 1px 0 var(--lit); }
@@ -109,11 +166,14 @@ table { width: 100%; border-collapse: collapse; }
 .price-table .num { text-align: right; }
 .placeholder-table tbody { outline: 1.5px dashed var(--color-muted); outline-offset: -1px; }
 
-/* Gallery */
-.gallery-grid { display: grid; gap: var(--space-sm); grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.tile { aspect-ratio: 1; display: grid; place-items: center; padding: var(--space-md); text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); }
-.tile-lg { grid-column: span 2; aspect-ratio: 2 / 1; }
-@media (min-width: 60rem) { .gallery-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); } .tile-lg { grid-row: span 2; aspect-ratio: auto; } }
+/* Gallery: carousel depth, the centered tile sharp, side tiles smaller and soft */
+.carousel { display: grid; gap: var(--space-md); }
+.carousel-track { display: flex; gap: var(--space-md); overflow-x: auto; scroll-snap-type: x mandatory; padding: var(--space-md) calc(50% - min(32vw, 170px)); scrollbar-width: thin; overscroll-behavior-x: contain; }
+.tile { flex: 0 0 min(64vw, 340px); aspect-ratio: 4 / 5; scroll-snap-align: center; display: grid; place-items: center; padding: var(--space-md); text-align: center; font-size: var(--text-sm); color: var(--color-ink-2); background: var(--color-paper); transform: scale(var(--depth-scale, 1)); opacity: var(--depth-fade, 1); filter: blur(var(--depth-blur, 0px)); transition: transform var(--dur-short) var(--ease-out), opacity var(--dur-short) var(--ease-out), filter var(--dur-short) var(--ease-out); }
+.carousel-nav { display: flex; justify-content: center; gap: var(--space-sm); }
+.carousel-btn { border: var(--rule-hair) solid var(--color-ink); border-radius: var(--radius-pill); background: transparent; color: var(--color-ink); font-size: var(--text-sm); min-height: 44px; padding: 0 var(--space-lg); cursor: pointer; transition: background-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out); }
+.carousel-btn:hover { background: var(--color-ink); color: var(--color-paper); }
+.carousel-btn:active { transform: translateY(1px); }
 .insta { margin-top: var(--space-xl); padding: var(--space-lg); display: grid; gap: var(--space-md); justify-items: start; }
 .insta-row { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--space-xs); width: 100%; }
 .insta-row span { aspect-ratio: 1; background: var(--color-paper-3); }
@@ -163,5 +223,5 @@ address { font-style: normal; font-size: var(--text-lead); color: var(--color-in
 .mobile-bar a:focus-visible { outline-offset: -4px; outline-color: var(--color-paper); }
 @media (min-width: 60rem) { .mobile-bar { display: none; } body { padding-bottom: 0; } }
 
-@media (prefers-reduced-motion: reduce) { .strip { animation: none; } }
-@media (max-width: 26rem) { .wordmark { font-size: var(--text-lg); } .lang-btn { padding-inline: var(--space-xs); } .fan-strips { height: 300px; } }
+@media (prefers-reduced-motion: reduce) { .strip { animation: none; } .hand.is-painting .brush { animation: none; } .odo-strip { transition: none; } .tile { transition: none; filter: none; } .carousel-track { scroll-behavior: auto; } }
+@media (max-width: 26rem) { .wordmark { font-size: var(--text-lg); } .lang-btn { padding-inline: var(--space-xs); } .fan-strips { width: 220px; } }
